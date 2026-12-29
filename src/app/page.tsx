@@ -1,11 +1,15 @@
+import Link from "next/link";
 import {
+  ArrowRight,
   BookOpen,
   CalendarClock,
   CheckCircle2,
   Circle,
+  Clock3,
   Plus,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -18,24 +22,33 @@ import { Input } from "@/components/ui/input";
 const sampleTasks = [
   {
     id: 1,
-    title: "Calculus III — Problem Set 4",
-    course: "MATH 241",
-    due: "Tomorrow, 11:59 PM",
-    done: false,
+    title: "Deploy Task Mate final submission",
+    course: "CSE-3292",
+    priority: "High",
+    priorityClass:
+      "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300",
+    due: "Tomorrow",
+    status: "in_progress" as const,
   },
   {
     id: 2,
-    title: "Draft literature review outline",
-    course: "ENGL 202",
+    title: "Calculus III — Problem Set 4",
+    course: "MATH 241",
+    priority: "Medium",
+    priorityClass:
+      "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/50 dark:text-amber-300",
     due: "Thu, 5:00 PM",
-    done: false,
+    status: "todo" as const,
   },
   {
     id: 3,
     title: "Lab report submission",
     course: "CHEM 110",
+    priority: "Low",
+    priorityClass:
+      "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300",
     due: "Completed",
-    done: true,
+    status: "completed" as const,
   },
 ];
 
@@ -43,17 +56,20 @@ const features = [
   {
     icon: CalendarClock,
     title: "Clear deadlines",
-    description: "See every upcoming assignment and due date in one calm list.",
+    description:
+      "Track due dates in one calm list with instant overdue highlights.",
   },
   {
     icon: BookOpen,
     title: "Organized by course",
-    description: "Group coursework, readings, and labs neatly under each class.",
+    description:
+      "Tag assignments by course code and search or sort in seconds.",
   },
   {
     icon: CheckCircle2,
-    title: "Daily focus",
-    description: "Check off what matters today without distracting clutter.",
+    title: "Focused progress",
+    description:
+      "Move tasks from To Do to In Progress to Completed without clutter.",
   },
 ];
 
@@ -61,43 +77,82 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <header className="border-b border-border/80">
-        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-6">
-          <div className="flex items-center gap-2 font-semibold tracking-tight">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
+          <Link
+            href="/"
+            className="flex items-center gap-2 font-semibold tracking-tight"
+          >
             <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <CheckCircle2 className="size-4" />
             </span>
             <span>Task Mate</span>
-          </div>
-          <span className="text-xs font-medium text-muted-foreground">
-            Student Workspace
-          </span>
+          </Link>
+          <nav className="flex items-center gap-2">
+            <Link
+              href="/login"
+              className={buttonVariants({ variant: "ghost", size: "sm" })}
+            >
+              Sign In
+            </Link>
+            <Link
+              href="/signup"
+              className={buttonVariants({ variant: "default", size: "sm" })}
+            >
+              Get Started
+            </Link>
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-6 py-16 sm:py-24">
-        <section className="mx-auto flex max-w-xl flex-col items-center text-center">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-14 sm:px-6 sm:py-20">
+        <section className="mx-auto flex max-w-2xl flex-col items-center text-center">
+          <Badge variant="outline" className="mb-4 text-xs font-medium">
+            Built for students
+          </Badge>
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            Task Mate
+            Stay on top of every assignment with Task Mate
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            A minimal task and assignment workspace built to help students track
-            coursework, meet deadlines, and stay focused.
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            A minimal SaaS workspace to organize coursework, prioritize
+            deadlines, and keep every semester moving calmly forward.
           </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/signup"
+              className={buttonVariants({ variant: "default", size: "lg" })}
+            >
+              Get Started
+              <ArrowRight className="size-4" data-icon="inline-end" />
+            </Link>
+            <Link
+              href="/login"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
+            >
+              Sign In
+            </Link>
+          </div>
         </section>
 
-        <section className="mx-auto mt-10 w-full max-w-xl">
+        <section className="mx-auto mt-12 w-full max-w-2xl">
           <Card>
             <CardHeader className="border-b border-border/60 pb-3">
-              <CardTitle>This Week</CardTitle>
-              <CardDescription>
-                Preview of your assignment queue
-              </CardDescription>
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <CardTitle>This Week</CardTitle>
+                  <CardDescription>
+                    A clean view of your upcoming coursework
+                  </CardDescription>
+                </div>
+                <Badge variant="secondary" className="text-xs tabular-nums">
+                  3 tasks
+                </Badge>
+              </div>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center gap-2">
                 <Input
                   type="text"
-                  placeholder="Add an assignment (coming soon)..."
+                  placeholder="Add an assignment..."
                   disabled
                   aria-label="Preview task input"
                 />
@@ -111,17 +166,19 @@ export default function Home() {
                 {sampleTasks.map((task) => (
                   <li
                     key={task.id}
-                    className="flex items-center justify-between gap-4 py-2.5 text-sm"
+                    className="flex flex-col gap-2 py-3 text-sm sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      {task.done ? (
-                        <CheckCircle2 className="size-4 shrink-0 text-muted-foreground" />
+                      {task.status === "completed" ? (
+                        <CheckCircle2 className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      ) : task.status === "in_progress" ? (
+                        <Clock3 className="size-4 shrink-0 text-blue-600 dark:text-blue-400" />
                       ) : (
                         <Circle className="size-4 shrink-0 text-muted-foreground" />
                       )}
                       <span
                         className={
-                          task.done
+                          task.status === "completed"
                             ? "truncate text-muted-foreground line-through"
                             : "truncate font-medium"
                         }
@@ -129,11 +186,20 @@ export default function Home() {
                         {task.title}
                       </span>
                     </div>
-                    <div className="flex shrink-0 items-center gap-3 text-xs text-muted-foreground">
-                      <span className="hidden rounded-md bg-muted px-2 py-0.5 font-medium text-foreground sm:inline-block">
+                    <div className="flex shrink-0 items-center gap-2 pl-6.5 text-xs text-muted-foreground sm:pl-0">
+                      <Badge
+                        variant="outline"
+                        className="font-mono text-[11px]"
+                      >
                         {task.course}
-                      </span>
-                      <span>{task.due}</span>
+                      </Badge>
+                      <Badge
+                        variant="outline"
+                        className={`border text-[11px] ${task.priorityClass}`}
+                      >
+                        {task.priority}
+                      </Badge>
+                      <span className="min-w-16 text-right">{task.due}</span>
                     </div>
                   </li>
                 ))}
@@ -156,8 +222,8 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-border/80">
-        <div className="mx-auto flex h-12 max-w-4xl items-center justify-center px-6 text-xs text-muted-foreground">
-          Task Mate — Stay on top of every semester.
+        <div className="mx-auto flex h-12 max-w-5xl items-center justify-center px-4 text-xs text-muted-foreground sm:px-6">
+          Task Mate — Student Task &amp; Assignment Manager.
         </div>
       </footer>
     </div>
